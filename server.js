@@ -1,36 +1,68 @@
-// Building frontend has 2 methods:
-// 1. Tradational method - BRSS(Backend Server-Side Rendering) rendering(building) fronted in Backend
-// 2. Modern method - Single Page Application (by React)
+// Frontend yaratishning 2 ta asosiy usuli mavjud:
+
+// 1. Traditional method – BSSR (Backend Server-Side Rendering)
+// Bu usulda frontend (HTML sahifalar) Backend tomonidan yaratiladi.
+// Server HTML sahifani tayyorlaydi va Browserga yuboradi.
+
+// 2. Modern method – SPA (Single Page Application)
+// Bu usulda frontend asosan Browser tomonida yaratiladi.
+// Masalan, React yordamida HTML sahifalar JavaScript orqali dinamik ravishda o'zgartiriladi.
 
 console.log("Web serverni boshlash");
 const express = require("express");
-const app = express();  // instance of Express
-const http = require("http");
+const app = express();  // instance of Express => calling Express function
+const http = require("http"); // HTTP Core Module paketini import qiladi
 
 // 1: Kirish codes - expressga kirib kelayotgan malumotlarga bogliq codelar yoziladi
+
 app.use(express.static("public"));   // web browserlarga requestlar uchun ochiq folder
-app.use(express.json()); // Shu kodni yaxshilab tushuntir! // input datani json formatga almashtirib beradi. cuz client 
-// hamda web serverlar orasidagi data json format korinishida boladi
-app.use(express.urlencoded({extended: true})); // Shu kodni yaxshilab tushuntir! // bu kodsiz html formdan postqabul qilinadigan datalarni ignore qiladi 
+// Static files — Backend (Server) tomonidan har bir Request uchun qayta yaratilmaydigan, tayyor fayllar
+
+app.use(express.json()); // Shu kodni yaxshilab tushuntir! // input datani json formatga almashtirib beradi. 
+// cuz client hamda web serverlar orasidagi data json format korinishida boladi
+// HTTP Request orqali kelgan ma'lumot dastlab Request Body ichida xom (raw) ma'lumot sifatida bo‘ladi.
+// Express ushbu ma'lumotni avtomatik ravishda JavaScript obyektiga aylantirib berishi uchun express.json() ishlatiladi.
+
+app.use(express.urlencoded({extended: true})); // bu kodsiz html formdan post qabul qilinadigan datalarni ignore qiladi 
 
 
 // 2: Session codes
 
+/* Session — foydalanuvchining Server bilan bo‘lgan vaqtinchalik holati 
+va ma'lumotlarini saqlash usuli.
+Masalan:
+- User login qildi.
+- Server uning login qilganini eslab qoladi.
+- User boshqa sahifaga o‘tsa ham login holati saqlanadi.
+Session orqali quyidagilarni boshqarish mumkin:
+- Login holati.
+- User ID.
+- Shopping cart.
+- User preferences. */
+
 // 3: Views codes - building view(frontend) for BSSR or SSR (Server-Side Rendering)
 app.set("views", "views");
+// Express'ga HTML sahifalarni yaratish uchun ishlatiladigan template fayllar 
+// qaysi papkada joylashganini bildiradi. 1)"views" — sozlama nomi 2) "views" — papka nomi
+
 app.set("view engine", "ejs");
+// Express'ga View yaratishda EJS template engine'dan foydalanishni aytadi
+
 
 // 4: Routing Codes - Routerlar uchun
+// Routing — Browserdan kelgan Request qaysi URL manzilga yuborilganiga qarab
+// qanday javob qaytarishni belgilaydi.
 app.get("/hello", function (req, res){
-    res.end("<h1>Hello World! from Steve<h1>");
+    res.end("<h1>Hello World! from Steve</h1>");
 });
 
 app.get("/gift", function (req, res){
-    res.end("<h1>You are in Gift page<h1>");
+    res.end("<h1>You are in Gift page</h1>");
 });
 
 const server = http.createServer(app);
 let PORT = 3000;
+// 3000 — Local development uchun ko‘p ishlatiladigan portlardan biri
 server.listen(PORT, function (){
     console.log(`The server is running seccessfully on port ${PORT}`);
 });
