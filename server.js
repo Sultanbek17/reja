@@ -52,13 +52,27 @@ app.set("view engine", "ejs");
 // 4: Routing Codes - Routerlar uchun
 // Routing — Browserdan kelgan Request qaysi URL manzilga yuborilganiga qarab
 // qanday javob qaytarishni belgilaydi.
-app.get("/hello", function (req, res){
-    res.end("<h1>Hello World! from Steve</h1>");
-});
+// app.get("/hello", function (req, res){
+//     res.end("<h1>Hello World! from Steve</h1>");
+// });
 
-app.get("/gift", function (req, res){
-    res.end("<h1>You are in Gift page</h1>");
+// app.get("/gift", function (req, res){
+//     res.end("<h1>You are in Gift page</h1>");
+// });
+app.post("/create-item", (req, res) => {
+    console.log(req.body);
+    res.json({ test: "success" });
+})
+// bu yerda biz app.post() orqali POST request uchun route yaratib,
+// request keladigan manzilni qoydik: "/create-item"
+// console.log(req.body) —> kelgan ma'lumotni terminalda ko‘rsatadi
+// res.json() — JSON formatida javob qaytaradi
+
+app.get("/", function (req, res){
+    res.render("harid");
 });
+// res.render("harid") — Express'ga views papkasidagi harid.ejs faylini render qilib, foydalanuvchiga yuboradi
+// Ya'ni foydalanuvchi saytga kirganda HTML sahifa (harid.ejs) ko‘rinadi
 
 const server = http.createServer(app);
 let PORT = 3000;
