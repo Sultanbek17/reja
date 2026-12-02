@@ -1,24 +1,24 @@
-// Frontend yaratishning 2 ta asosiy usuli mavjud:
-
-// 1. Traditional method – BSSR (Backend Server-Side Rendering)
-// Bu usulda frontend (HTML sahifalar) Backend tomonidan yaratiladi.
-// Server HTML sahifani tayyorlaydi va Browserga yuboradi.
-
-// 2. Modern method – SPA (Single Page Application)
-// Bu usulda frontend asosan Browser tomonida yaratiladi.
-// Masalan, React yordamida HTML sahifalar JavaScript orqali dinamik ravishda o'zgartiriladi.
-
 console.log("Web serverni boshlash");
 const express = require("express");
 const app = express();  // instance of Express => calling Express function
 const http = require("http"); // HTTP Core Module paketini import qiladi
+const fs = require("fs");
+
+let user;
+fs.readFile("database/user.json", "utf8", (err,data) =>{
+    if(err){
+        console.log("ERROR:", err);
+    }else{
+        user = JSON.parse(data)
+    }
+});
 
 // 1: Kirish codes - expressga kirib kelayotgan malumotlarga bogliq codelar yoziladi
 
 app.use(express.static("public"));   // web browserlarga requestlar uchun ochiq folder
 // Static files — Backend (Server) tomonidan har bir Request uchun qayta yaratilmaydigan, tayyor fayllar
 
-app.use(express.json()); // Shu kodni yaxshilab tushuntir! // input datani json formatga almashtirib beradi. 
+app.use(express.json());  // input datani json formatga almashtirib beradi. 
 // cuz client hamda web serverlar orasidagi data json format korinishida boladi
 // HTTP Request orqali kelgan ma'lumot dastlab Request Body ichida xom (raw) ma'lumot sifatida bo‘ladi.
 // Express ushbu ma'lumotni avtomatik ravishda JavaScript obyektiga aylantirib berishi uchun express.json() ishlatiladi.
@@ -59,17 +59,17 @@ app.set("view engine", "ejs");
 // app.get("/gift", function (req, res){
 //     res.end("<h1>You are in Gift page</h1>");
 // });
-app.post("/create-item", (req, res) => {
-    console.log(req.body);
-    res.json({ test: "success" });
-})
+// app.post("/create-item", (req, res) => {
+//     console.log(req.body);
+//     res.json({ test: "success" });
+// })
 // bu yerda biz app.post() orqali POST request uchun route yaratib,
 // request keladigan manzilni qoydik: "/create-item"
 // console.log(req.body) —> kelgan ma'lumotni terminalda ko‘rsatadi
 // res.json() — JSON formatida javob qaytaradi
 
 app.get("/", function (req, res){
-    res.render("harid");
+    res.render("harid", { user: user });
 });
 // res.render("harid") — Express'ga views papkasidagi harid.ejs faylini render qilib, foydalanuvchiga yuboradi
 // Ya'ni foydalanuvchi saytga kirganda HTML sahifa (harid.ejs) ko‘rinadi
