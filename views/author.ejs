@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+  <title>Portfolio</title>
+</head>
+
+<%
+  // Foizlar (percentages) — user.json da yo'q, shuning uchun shu yerda
+  const lang_percent = [100, 80, 60];
+  const skill_percent = [90, 85, 80, 75, 85];
+
+  const socials = ["facebook", "instagram", "twitter", "linkedin", "youtube", "dribbble"];
+
+  const services = [
+    { icon: "web_development", title: "Web Development", desc: "Blog, E-Commerce" },
+    { icon: "ui_ux_design", title: "UI/UX Design", desc: "Mobile App, Website Design" },
+    { icon: "sound_design", title: "Sound Design", desc: "Voice Over, Beat Making" },
+    { icon: "mobile_app_design", title: "Mobile App Design", desc: "Character Design, Back End" },
+    { icon: "photography", title: "Photography", desc: "Portrait, Product Photography" }
+  ];
+
+  const menu = [
+    { icon: "home", label: "Home" },
+    { icon: "services", label: "Services" },
+    { icon: "cv", label: "CV" },
+    { icon: "portfolio", label: "Portfolio" },
+    { icon: "blog", label: "Blog" },
+    { icon: "contact", label: "Contact" }
+  ];
+%>
+
+<body>
+  <div class="frame">
+    <div class="main_frame">
+
+      <!-- LEFT FRAME -->
+      <div class="left_frame">
+
+        <!-- PROFILE -->
+        <div class="left_1">
+          <img class="profile_img" src="/author/images/profile.jpg" alt="<%= user.name %>" />
+          <div class="name"><%= user.name %></div>
+          <div class="profession"><%= user.profession %></div>
+          <div class="social">
+            <% socials.forEach(function (item) { %>
+              <a href="#" class="social_icon"><img src="/author/icon/<%= item %>.svg" alt="<%= item %>" /></a>
+            <% }); %>
+          </div>
+        </div>
+        <!-- END PROFILE -->
+
+        <div class="margin"></div>
+
+        <!-- ABOUT -->
+        <div class="left_2">
+          <div class="left_2-1"><span class="label">Age:</span><span><%= user.age %></span></div>
+          <div class="left_2-1"><span class="label">Residence:</span><span><%= user.residence %></span></div>
+          <div class="left_2-1"><span class="label">Freelance:</span><span class="available">Available</span></div>
+          <div class="left_2-1"><span class="label">Address:</span><span><%= user.adress %></span></div>
+        </div>
+        <!-- END ABOUT -->
+
+        <div class="margin"></div>
+
+        <!-- LANGUAGES -->
+        <div class="left_3">
+          <div class="languages">Languages</div>
+          <% user.languages.forEach(function (lang, i) { %>
+            <div class="bangla"><span><%= lang %></span><span><%= lang_percent[i] %>%</span></div>
+            <div class="lan-border"><div class="lan-fill" style="width: <%= lang_percent[i] %>%"></div></div>
+          <% }); %>
+        </div>
+        <!-- END LANGUAGES -->
+
+        <div class="margin"></div>
+
+        <!-- SKILLS -->
+        <div class="left_4">
+          <div class="languages">Skills</div>
+          <% user.skills.forEach(function (skill, i) { %>
+            <div class="bangla"><span><%= skill %></span><span><%= skill_percent[i] %>%</span></div>
+            <div class="lan-border"><div class="lan-fill" style="width: <%= skill_percent[i] %>%"></div></div>
+          <% }); %>
+        </div>
+        <!-- END SKILLS -->
+
+        <div class="margin"></div>
+
+        <!-- EXTRA SKILLS -->
+        <div class="left_5">
+          <div class="languages">Extra Skills</div>
+          <% user.extra_skills.forEach(function (extra) { %>
+            <div class="extra">
+              <img src="/author/icon/extra_skill.svg" alt="" />
+              <span><%= extra %></span>
+            </div>
+          <% }); %>
+        </div>
+        <!-- END EXTRA SKILLS -->
+
+        <div class="margin"></div>
+      </div>
+      <!-- END LEFT FRAME -->
+
+      <!-- MIDDLE FRAME -->
+      <div class="midd_frame">
+
+        <!-- HERO -->
+        <div class="midd_1">
+          <span class="shape circle green" style="top: 38px; left: 36px"></span>
+          <span class="shape circle green" style="top: 419px; left: 84px"></span>
+          <span class="shape circle orange" style="top: 378px; left: 554px"></span>
+          <span class="shape circle green" style="top: 59px; left: 517px"></span>
+          <span class="shape square orange" style="top: 76px; left: 899px"></span>
+          <span class="shape square blue" style="top: 331px; left: 377px"></span>
+          <span class="shape triangle" style="top: 424px; left: 918px"></span>
+
+          <div class="hero_text">
+            <div class="hero_title"><%= user.profession %> in<br /><%= user.work_place %></div>
+            <div class="hero_desc"><%= user.about_me %></div>
+            <a href="#" class="hire_btn">
+              HIRE ME
+              <img src="/author/btn_icon/hire_me_arrow.svg" alt="" />
+            </a>
+          </div>
+          <img class="hero_img" src="/author/images/hero.png" alt="<%= user.name %>" />
+        </div>
+        <!-- END HERO -->
+
+        <!-- MY SERVICES -->
+        <div class="midd_2">
+          <div class="section_title">My Services</div>
+          <div class="section_desc"><%= user.service_desc %></div>
+
+          <div class="service_boxes">
+            <% services.forEach(function (box) { %>
+              <div class="service_box">
+                <img class="box_icon" src="/author/box_images/<%= box.icon %>.svg" alt="" />
+                <div class="box_title"><%= box.title %></div>
+                <div class="box_desc"><%= box.desc %></div>
+              </div>
+            <% }); %>
+            <div class="service_box advertising">
+              <div class="box_title">Advertising</div>
+              <div class="box_desc">Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry Typesetting Industry Industry.</div>
+              <a href="#" class="order_now">
+                ORDER NOW
+                <img src="/author/btn_icon/order_now_arrow.svg" alt="" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- END MY SERVICES -->
+      </div>
+      <!-- END MIDDLE FRAME -->
+
+      <!-- RIGHT FRAME -->
+      <div class="right_frame">
+        <div class="contrast">
+          <img src="/author/menu_icon/contrast.svg" alt="Theme" />
+        </div>
+        <div class="menu">
+          <% menu.forEach(function (item, i) { %>
+            <a href="#" class="menu_item <%= i === 0 ? 'active' : '' %>">
+              <span class="menu_label"><%= item.label %></span>
+              <span class="menu_circle"><img src="/author/menu_icon/<%= item.icon %>.svg" alt="<%= item.label %>" /></span>
+            </a>
+          <% }); %>
+        </div>
+      </div>
+      <!-- END RIGHT FRAME -->
+
+    </div>
+  </div>
+</body>
+
+</html>

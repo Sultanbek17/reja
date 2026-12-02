@@ -69,8 +69,12 @@ app.set("view engine", "ejs");
 // res.json() — JSON formatida javob qaytaradi
 
 app.get("/", function (req, res){
-    res.render("harid", { user: user });
+    res.render("author", { user: user });
 });
+
+// app.get("/", function (req, res){
+//     res.render("harid", { user: user });
+// });
 // res.render("harid") — Express'ga views papkasidagi harid.ejs faylini render qilib, foydalanuvchiga yuboradi
 // Ya'ni foydalanuvchi saytga kirganda HTML sahifa (harid.ejs) ko‘rinadi
 
