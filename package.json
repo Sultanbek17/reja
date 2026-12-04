@@ -10,7 +10,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "train": "node train.js"
+    "train": "nodemon train.js",
+    "train_readline": "node train_readline.js"
   },
   "dependencies": {
     "ejs": "^7.0.2",
