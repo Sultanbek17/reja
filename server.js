@@ -69,7 +69,7 @@ app.set("view engine", "ejs");
 // res.json() — JSON formatida javob qaytaradi
 
 app.get("/", function (req, res){
-    res.render("harid", { user: user });
+    res.render("reja", { user: user });
 });
 // res.render("harid") — Express'ga views papkasidagi harid.ejs faylini render qilib, foydalanuvchiga yuboradi
 // Ya'ni foydalanuvchi saytga kirganda HTML sahifa (harid.ejs) ko‘rinadi
@@ -78,5 +78,5 @@ const server = http.createServer(app);
 let PORT = 3000;
 // 3000 — Local development uchun ko‘p ishlatiladigan portlardan biri
 server.listen(PORT, function (){
-    console.log(`The server is running seccessfully on port ${PORT}`);
+    console.log(`The server is running seccessfully on port ${PORT}, http://localhost:${PORT}`);
 });
