@@ -61,17 +61,36 @@ app.set("view engine", "ejs");
 // app.get("/gift", function (req, res){
 //     res.end("<h1>You are in Gift page</h1>");
 // });
-// app.post("/create-item", (req, res) => {
-//     console.log(req.body);
-//     res.json({ test: "success" });
-// })
+app.post("/create-item", (req, res) => {
+    console.log("user entered: /create-item");
+    console.log(req.body);
+    const new_reja = req.body.reja;
+    db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("smth went wrong");
+        } else {
+            res.end("successfully added");
+        }
+    });
+});
 // bu yerda biz app.post() orqali POST request uchun route yaratib,
 // request keladigan manzilni qoydik: "/create-item"
 // console.log(req.body) —> kelgan ma'lumotni terminalda ko‘rsatadi
 // res.json() — JSON formatida javob qaytaradi
 
 app.get("/", function (req, res){
-    res.render("reja", { user: user });
+    console.log("user entered: /");
+    db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+        if(err){
+            console.log(err);
+            res.end("smth went wrong");
+        }else{
+            res.render("reja", { items: data });
+        }
+    })
 });
 // res.render("harid") — Express'ga views papkasidagi harid.ejs faylini render qilib, foydalanuvchiga yuboradi
 // Ya'ni foydalanuvchi saytga kirganda HTML sahifa (harid.ejs) ko‘rinadi

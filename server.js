@@ -2,10 +2,10 @@ const http = require("http"); // HTTP Core Module paketini import qiladi
 const mongodb = require("mongodb");
 
 let db;
-const connectionString = "mongodb+srv://sultanbekgaripjanov_db_user:OOQMXae65lHBpfEd@cluster0.cvszrs5.mongodb.net/"
+const connectionString = "mongodb+srv://sultanbekgaripjanov_db_user:OOQMXae65lHBpfEd@cluster0.cvszrs5.mongodb.net/Reja?retryWrites=true&w=majority";
 
 mongodb.connect(connectionString, {
-    useNewUrlParse: true,
+    useNewUrlParser: true,
     useUnifiedTopology: true,
 }, (err, client) => {
     if (err) console.log("ERROR on connection MongoDB");
