@@ -5,12 +5,14 @@ const fs = require("fs");
 
 // MongoDB ni chaqirish
 const db = require("./server").db();
+// to delete an element from database
+const mongodb = require("mongodb");
 
 let user;
-fs.readFile("database/user.json", "utf8", (err,data) =>{
-    if(err){
+fs.readFile("database/user.json", "utf8", (err, data) => {
+    if (err) {
         console.log("ERROR:", err);
-    }else{
+    } else {
         user = JSON.parse(data)
     }
 });
@@ -25,7 +27,7 @@ app.use(express.json());  // input datani json formatga almashtirib beradi.
 // HTTP Request orqali kelgan ma'lumot dastlab Request Body ichida xom (raw) ma'lumot sifatida bo‘ladi.
 // Express ushbu ma'lumotni avtomatik ravishda JavaScript obyektiga aylantirib berishi uchun express.json() ishlatiladi.
 
-app.use(express.urlencoded({extended: true})); // bu kodsiz html formdan post qabul qilinadigan datalarni ignore qiladi 
+app.use(express.urlencoded({ extended: true })); // bu kodsiz html formdan post qabul qilinadigan datalarni ignore qiladi 
 
 
 // 2: Session codes
@@ -75,18 +77,28 @@ app.post("/create-item", (req, res) => {
 // console.log(req.body) —> kelgan ma'lumotni terminalda ko‘rsatadi
 // res.json() — JSON formatida javob qaytaradi
 
-app.get("/", function (req, res){
+app.post("/delete-item", (req, res) => {
+    const id = req.body.id;
+    db.collection("plans").deleteOne(
+        { _id: new mongodb.ObjectID(id) },
+        function (err, data) {
+            res.json({ state: "succes" });
+        }
+    );
+});
+
+app.get("/", function (req, res) {
     console.log("user entered: /");
     db.collection("plans")
-    .find()
-    .toArray((err, data) => {
-        if(err){
-            console.log(err);
-            res.end("smth went wrong");
-        }else{
-            res.render("reja", { items: data });
-        }
-    })
+        .find()
+        .toArray((err, data) => {
+            if (err) {
+                console.log(err);
+                res.end("smth went wrong");
+            } else {
+                res.render("reja", { items: data });
+            }
+        })
 });
 // res.render("harid") — Express'ga views papkasidagi harid.ejs faylini render qilib, foydalanuvchiga yuboradi
 // Ya'ni foydalanuvchi saytga kirganda HTML sahifa (harid.ejs) ko‘rinadi
