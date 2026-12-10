@@ -1,5 +1,5 @@
 console.log("================================= Train.js is running ====================================\n");
-// // [2] - TASK B
+// // [3] - TASK C
 console.log("[3] - MITASK C >>>\n");
 
 // Masalani izohi:
